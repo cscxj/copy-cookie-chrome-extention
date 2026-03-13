@@ -1,0 +1,179 @@
+/* Scoped inside Shadow DOM — no conflict with host page styles */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.cc-floating-panel {
+  position: relative;
+  width: 360px;
+  background: #f5f6fa;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #2d3436;
+  overflow: hidden;
+}
+
+.cc-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #aaa;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.cc-close-btn:hover {
+  background: #eee;
+  color: #555;
+}
+
+.cc-panel-inner {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cc-title {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.3px;
+  color: #2d3436;
+}
+
+.cc-section {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.cc-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cc-section-header.cc-staging  { background: #fff8f0; }
+.cc-section-header.cc-production { background: #f0f7ff; }
+
+.cc-env-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.cc-staging-badge   { background: #ff9800; color: #fff; }
+.cc-production-badge { background: #2196f3; color: #fff; }
+
+.cc-env-key {
+  font-size: 11px;
+  color: #888;
+}
+
+.cc-env-key code {
+  background: #f0f0f0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 11px;
+  color: #555;
+}
+
+.cc-domain-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-domain-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-bottom: 1px solid #f7f7f7;
+  gap: 8px;
+}
+
+.cc-domain-item:last-child { border-bottom: none; }
+
+.cc-domain-name {
+  font-size: 12px;
+  color: #444;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cc-copy-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.cc-copy-btn:active  { transform: scale(0.96); }
+.cc-copy-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.cc-staging-btn    { background: #ff9800; color: #fff; }
+.cc-staging-btn:hover:not(:disabled)    { opacity: 0.85; }
+
+.cc-production-btn  { background: #2196f3; color: #fff; }
+.cc-production-btn:hover:not(:disabled) { opacity: 0.85; }
+
+.cc-open-btn {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #f0f0f0;
+  color: #555;
+  transition: background 0.15s, transform 0.1s;
+  line-height: 1;
+}
+
+.cc-open-btn:hover  { background: #e0e0e0; }
+.cc-open-btn:active { transform: scale(0.96); }
+
+.cc-status-bar {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cc-hidden          { display: none; }
+.cc-status-success  { background: #e8f5e9; color: #2e7d32; display: block; }
+.cc-status-error    { background: #ffebee; color: #c62828; display: block; }
